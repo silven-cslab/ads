@@ -264,43 +264,73 @@ void BFS(struct graph *G)
     printf("\n================================\n\n");
 }
 
-int main()
+void GraphMain()
 {
-    int i, n, v, v1;
-
-    printf("\nEnter the total no. of the vertices of the graph: ");
-    scanf("%d", &n);
+    char ch;
+    int v, v1, choice;
 
     struct graph *G = malloc(sizeof(struct graph));
     G->V = 0;
     G->vertices = NULL;
     G->adjList = NULL;
 
-    printf("\nEnter all of the vertices: ");
-    for (i = 0; i < n; i++)
+    do
     {
-        scanf("%d", &v);
-        G = insertVertex(G, v);
-    }
+        printf("\n ===== Graph Traversal: BFS Using Adjacency Lists\n\n");
+        printf("\n1. Insert a vertex,\n2. Insert an edge,\n3. Show Adjacency List,\n4. Breadth First Search,\n5. Exit.\n\n");
+        printf("Choose: ");
 
-    if (printadjList(G))
-        return 1;
-    printf("\nFor how many pairs of the vertices you want to associate an edge: ");
-    scanf("%d", &n);
+        scanf("%d", &choice);
+        switch (choice)
+        {
+            case 1:
+                printf("\nEnter the value of the vertex: ");
+                scanf("%d", &v);
 
-    printf("\nEnter the pairs of vertices: ");
-    for (i = 0; i < n; i++)
-    {
-        scanf("%d%d", &v, &v1);
-        G = insertEdge(v, v1, G);
-    }
+                G = insertVertex(G, v);
+                printadjList(G);
+                break;
 
-    if (printadjList(G))
-        return 1;
+            case 2:
+                printf("\nEnter the pair between which the edge should be associated: ");
+                scanf("%d%d", &v, &v1);
 
-    BFS(G);
+                G = insertEdge(v, v1, G);
+                printadjList(G);
+                break;
+
+            case 3:
+                printadjList(G);
+                break;
+
+            case 4:
+                if (G->V == 0)
+                {
+                    printf("\nGraph is empty: Breadth first search is not possible\n\n");
+                    break;
+                }
+                BFS(G);
+                break;
+
+            case 5:
+                printf("\n ....... Exit .......\n\n");
+                destroyGraph(G);
+                return;
+
+            default:
+                printf("\nInvalid option!!\n\n");
+        }
+
+        printf("\nDo you want to continue(Y/n)?");
+        scanf(" %c", &ch);
+    } while (ch == 'Y' || ch == 'y');
 
     destroyGraph(G);
+}
+
+int main()
+{
+    GraphMain();
 
     return 0;
 }
